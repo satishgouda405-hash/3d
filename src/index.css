@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #F5F6FA;
+    --surface: #FFFFFF;
+    --surface-alt: #EDEDED;
+    --text-primary: #0B0B0B;
+    --text-secondary: #6B6B6B;
+    --text-muted: #999999;
+    --accent-peach: #E8C4A0;
+    --accent-teal: #7FB3B0;
+    --accent-deep: #2C3E50;
+    --border: #E5E5EA;
+    --radius: 0.5rem;
+  }
+
+  html {
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Instrument Serif', serif;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Instrument Serif', serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-primary {
+    @apply px-8 py-3.5 rounded-xl font-medium transition-all duration-200;
+    background-color: var(--accent-peach);
+    color: var(--text-primary);
+  }
+  .btn-primary:hover {
+    background-color: #D4AA80;
+    transform: scale(1.03);
+  }
+
+  .btn-dark {
+    @apply px-8 py-3.5 rounded-xl font-medium text-white transition-all duration-200;
+    background-color: var(--accent-deep);
+  }
+  .btn-dark:hover {
+    background-color: #3d5266;
+    transform: scale(1.03);
+  }
+
+  .section-padding {
+    @apply py-24 md:py-40 px-[5vw];
+  }
+
+  .content-max {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .animate-marquee {
+    animation: marquee 25s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+}
